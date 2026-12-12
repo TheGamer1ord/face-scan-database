@@ -1,0 +1,16 @@
+<div class="camera" data-camera {% if required %}data-required="true"{% endif %}>
+  <div class="viewport">
+    <video playsinline autoplay muted hidden></video>
+    <img alt="Selected portrait" hidden>
+    <p class="placeholder">{{ camera_placeholder or "No portrait yet" }}</p>
+  </div>
+  <div class="camera-actions">
+    <label class="btn primary">Take photo or upload
+      <input type="file" accept="image/*" capture="environment" name="photo" hidden>
+    </label>
+    <button type="button" data-live class="btn">Live camera</button>
+    <button type="button" data-flip class="btn" hidden>Flip camera</button>
+    <button type="button" data-shot class="btn" hidden>Capture</button>
+  </div>
+  <p class="hint">On a phone, Take photo opens the camera. Live camera works on this computer at localhost. A phone on Wi-Fi cannot use the live preview over plain HTTP.</p>
+</div>

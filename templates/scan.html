@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Scan · Face Scan Database{% endblock %}
+{% block body %}
+<div class="page-head">
+  <div>
+    <h1>Scan and match</h1>
+    <p class="lede">Capture a portrait, smooth it, and rank the saved profiles by how close the filtered images are.</p>
+  </div>
+</div>
+<div class="split">
+  <form id="scan-form" class="stack form-card">
+    {% set required = True %}
+    {% include "_camera.html" %}
+    <fieldset>
+      <legend>Smoothing filter</legend>
+      <div class="choices">
+        <label><input type="radio" name="mode" value="mean" checked> Mean</label>
+        <label><input type="radio" name="mode" value="gaussian"> Gaussian</label>
+        <label><input type="radio" name="mode" value="both"> Mean then Gaussian</label>
+      </div>
+    </fieldset>
+    <label>Kernel size
+      <input type="range" name="ksize" min="3" max="9" step="2" value="5">
+      <output id="ksize-out">5 × 5</output>
+    </label>
+    <label id="sigma-field">Gaussian sigma
+      <input type="range" name="sigma" min="0.4" max="3" step="0.1" value="1.2">
+      <output id="sigma-out">1.2</output>
+    </label>
+    <button class="primary" type="submit">Find closest profiles</button>
+    <p id="form-error" class="flash error" hidden></p>
+  </form>
+  <div>
+    <section class="method">
+      <h2>What the scan computes</h2>
+      <ol>
+        <li>The portrait is center-cropped to a square so the framing is consistent.</li>
+        <li>A smoothing filter runs on each color channel.
+          <ul>
+            <li><strong>Mean.</strong> Each pixel becomes the average of its k×k neighborhood. Weight of every neighbor is 1/k².</li>
+            <li><strong>Gaussian.</strong> The same neighborhood is averaged with a bell-shaped kernel. Nearer pixels count more. Sigma (σ) sets the spread.</li>
+            <li><strong>Mean then Gaussian.</strong> The mean filter runs first. The Gaussian filter runs on that result.</li>
+          </ul>
+        </li>
+        <li>The filtered portrait is converted to grayscale (luma).</li>
+        <li>Every saved portrait is cropped and filtered with the same kernel.</li>
+        <li>Zero-mean normalized cross-correlation (ZNCC) scores the pair. The mean is removed, so a simple brightness change matters less. A score of 1 is a perfect pattern match.</li>
+      </ol>
+      <p>The kernels are symmetric, so convolution and correlation are the same here. Borders use reflect padding, which avoids a dark edge from zero-padding.</p>
+      <p>This is classical image similarity after smoothing. It is not a neural face recognizer. Scores are highest when the scan and the enrolled photo are both frontal and framed in a similar way.</p>
+    </section>
+    <div id="results" class="results" aria-live="polite"></div>
+  </div>
+</div>
+<noscript><p class="flash error">JavaScript is required to run the scan and show the filtered images.</p></noscript>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

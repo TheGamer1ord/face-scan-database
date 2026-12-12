@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Profiles · Face Scan Database{% endblock %}
+{% block body %}
+<div class="page-head">
+  <div>
+    <h1>Enrolled profiles</h1>
+    <p class="lede">{{ profiles|length }} saved. A scan smooths the new photo and these portraits with the same filter, then shows the closest records.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn primary" href="{{ url_for('scan') }}">Scan a photo</a>
+    <a class="btn" href="{{ url_for('enroll') }}">New profile</a>
+  </div>
+</div>
+{% if profiles %}
+<label class="search">Search
+  <input id="profile-search" type="search" placeholder="Name, ID, or department">
+</label>
+<ul class="cards">
+  {% for profile in profiles %}
+  <li data-name="{{ (profile.full_name ~ ' ' ~ profile.person_code ~ ' ' ~ profile.department)|lower }}">
+    <a class="card" href="{{ url_for('profile', profile_id=profile.id) }}">
+      <img src="{{ url_for('face_file', filename=profile.image_file) }}" alt="">
+      <span>
+        <strong>{{ profile.full_name }}</strong>
+        {% if profile.person_code %}<small>{{ profile.person_code }}</small>{% endif %}
+        {% if profile.department %}<small>{{ profile.department }}</small>{% endif %}
+      </span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<section class="empty">
+  <h2>No profiles yet</h2>
+  <p>Add a person with a frontal photo. Later scans are compared with these saved portraits.</p>
+  <a class="btn primary" href="{{ url_for('enroll') }}">Create the first profile</a>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

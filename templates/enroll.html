@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}New profile · Face Scan Database{% endblock %}
+{% block body %}
+<div class="page-head">
+  <div>
+    <h1>New profile</h1>
+    <p class="lede">Save the person and a frontal portrait. The original photo is stored. Mean and Gaussian filters run later, at scan time, so you can change the kernel and still use the same record.</p>
+  </div>
+</div>
+<form method="post" enctype="multipart/form-data" class="stack form-card" action="{{ url_for('enroll') }}">
+  {% include "_person_fields.html" %}
+  {% set required = True %}
+  {% include "_camera.html" %}
+  <button class="primary" type="submit">Save profile</button>
+</form>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

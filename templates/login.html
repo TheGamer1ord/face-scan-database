@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Face Scan Database{% endblock %}
+{% block body %}
+<section class="auth">
+  <p class="badge">DIP</p>
+  <h1>Admin sign in</h1>
+  <p class="lede">Enrolled portraits and personal details stay on this computer. Sign in before scanning or adding a profile.</p>
+  <form method="post" class="stack" action="{{ url_for('login') }}">
+    <label>Username
+      <input name="username" autocomplete="username" required>
+    </label>
+    <label>Password
+      <input name="password" type="password" autocomplete="current-password" required>
+    </label>
+    <button class="primary" type="submit">Sign in</button>
+  </form>
+  <p class="hint">First login: admin / admin123. Change it from the Password page after you sign in.</p>
+</section>
+{% endblock %}

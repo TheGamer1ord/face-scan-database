@@ -1,0 +1,15 @@
+<label>Full name
+  <input name="full_name" required maxlength="120" autocomplete="name" value="{{ values.full_name }}">
+</label>
+<label>ID number
+  <input name="person_code" maxlength="40" value="{{ values.person_code }}">
+</label>
+<label>Department / class
+  <input name="department" maxlength="80" value="{{ values.department }}">
+</label>
+<label>Phone
+  <input name="phone" maxlength="40" autocomplete="tel" value="{{ values.phone }}">
+</label>
+<label>Notes
+  <textarea name="notes" maxlength="500" rows="3">{{ values.notes }}</textarea>
+</label>
